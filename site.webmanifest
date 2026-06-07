@@ -1,0 +1,13 @@
+{
+  "name": "Bò Tơ Tây Ninh Năm Sánh 07",
+  "short_name": "Năm Sánh 07",
+  "description": "Đặc sản bò tơ Tây Ninh chuẩn vị tại Hà Nội",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf7f1",
+  "theme_color": "#a87f28",
+  "lang": "vi",
+  "icons": [
+    { "src": "assets/images/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

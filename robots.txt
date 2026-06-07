@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+# Cho phép các AI crawler (GEO / AI Search)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://namsanh07.com/sitemap.xml

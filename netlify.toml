@@ -1,0 +1,16 @@
+# Cấu hình deploy Netlify
+[build]
+  publish = "."
+
+# Headers bảo mật + cache (tốt cho SEO/performance)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

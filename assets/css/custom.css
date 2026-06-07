@@ -1,0 +1,159 @@
+/* ============================================================
+   Bò Tơ Năm Sánh 07 — Custom UI/UX layer (gold · espresso · ivory)
+   ============================================================ */
+
+:root {
+  --brand: #a87f28;        /* gold */
+  --brand-dark: #8a6a1f;
+  --brand-light: #d9b75a;
+  --ink: #2b2119;          /* espresso */
+  --ring: rgba(168, 127, 40, 0.4);
+}
+
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; letter-spacing: .1px; }
+
+/* Tiêu đề serif: nét thanh lịch hơn */
+.font-display { letter-spacing: -.01em; }
+
+img { height: auto; max-width: 100%; }
+
+a, button { transition: color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ---------- Header: bóng mờ khi cuộn ---------- */
+header { transition: box-shadow .3s ease, background-color .3s ease; }
+header.scrolled { box-shadow: 0 10px 30px -16px rgba(43, 33, 25, .25); }
+
+/* ---------- Gradient text (gold) ---------- */
+.text-gradient {
+  background: linear-gradient(100deg, var(--brand-light), var(--brand), var(--brand-dark));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Card nâng khi hover ---------- */
+.card-lift { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; will-change: transform; }
+.card-lift:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -22px rgba(43, 33, 25, .4); }
+
+/* ---------- Khung ảnh zoom khi hover ---------- */
+.img-zoom { overflow: hidden; }
+.img-zoom img { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.card-lift:hover .img-zoom img, .img-zoom:hover img { transform: scale(1.06); }
+
+/* ---------- Nút hiệu ứng ánh sáng ---------- */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.5), transparent);
+  transform: skewX(-20deg); transition: left .6s ease;
+}
+.btn-shine:hover::after { left: 130%; }
+.btn-shine:hover { transform: translateY(-2px); }
+
+/* ---------- Pill / badge ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(168, 127, 40, .12); color: var(--brand-dark);
+  padding: .35rem .85rem; border-radius: 999px; font-size: .8rem; font-weight: 600;
+}
+
+/* ---------- Eyebrow: gạch gold nhỏ hai bên ---------- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  letter-spacing: .22em; text-transform: uppercase; font-weight: 700;
+  color: var(--brand); font-size: .78rem;
+}
+.eyebrow::before, .eyebrow::after {
+  content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6;
+}
+/* Khi eyebrow căn trái (không ở giữa) thì bỏ gạch bên trái */
+.eyebrow.left::before { display: none; }
+
+/* ---------- Scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal.d1 { transition-delay: .08s; }
+.reveal.d2 { transition-delay: .16s; }
+.reveal.d3 { transition-delay: .24s; }
+
+/* ---------- Hero: Ken Burns nhẹ ---------- */
+@keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+.kenburns { animation: kenburns 14s ease-out forwards; }
+
+/* ---------- Floating call button (mobile) ---------- */
+.fab-call {
+  position: fixed; right: 16px; bottom: 18px; z-index: 60;
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--brand); color: var(--ink); font-weight: 700;
+  padding: .8rem 1.1rem; border-radius: 999px;
+  box-shadow: 0 12px 28px -8px rgba(168, 127, 40, .55);
+  animation: fabpulse 2.6s ease-in-out infinite;
+}
+.fab-call:hover { background: var(--brand-dark); color: #fff; }
+@keyframes fabpulse { 0%,100% { box-shadow: 0 12px 28px -8px rgba(168,127,40,.5); } 50% { box-shadow: 0 12px 38px -6px rgba(168,127,40,.8); } }
+@media (min-width: 640px) { .fab-call { display: none; } }
+
+/* ---------- Mobile menu ---------- */
+#mobileNav { transition: opacity .25s ease, transform .25s ease; }
+#mobileNav.animate-in { animation: slidedown .25s ease; }
+@keyframes slidedown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Văn bản dài ---------- */
+.prose-custom h2 { margin-top: 1.5rem; }
+.prose-custom ul { list-style: disc; }
+
+/* ---------- Nút lọc Gallery ---------- */
+.gfilter {
+  padding: .5rem 1.15rem; border-radius: 999px;
+  font-size: .875rem; font-weight: 600;
+  border: 1px solid #e5d9bf; color: var(--ink); background: #fff; cursor: pointer;
+}
+.gfilter:hover { border-color: var(--brand); color: var(--brand-dark); }
+.gfilter.active { background: var(--brand); border-color: var(--brand); color: var(--ink); }
+
+/* ---------- Lightbox ---------- */
+[data-gallery] img { cursor: zoom-in; }
+.lb {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 15, 11, .92); backdrop-filter: blur(4px);
+  opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease;
+  padding: 4vh 2vw;
+}
+.lb.open { opacity: 1; visibility: visible; }
+.lb-img {
+  max-width: 92vw; max-height: 84vh; border-radius: 14px;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.8);
+  animation: lbpop .3s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes lbpop { from { transform: scale(.94); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+.lb-cap { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #f2ead9; font-size: .9rem; padding: 0 1rem; }
+.lb-count { position: absolute; top: 18px; left: 20px; color: #d9b75a; font-weight: 700; font-size: .85rem; letter-spacing: .05em; }
+.lb-btn {
+  position: absolute; top: 14px; right: 16px;
+  width: 44px; height: 44px; border-radius: 999px;
+  background: rgba(255,255,255,.12); color: #fff; font-size: 1.4rem; line-height: 1;
+  display: grid; place-items: center; cursor: pointer; border: 0;
+}
+.lb-btn:hover { background: var(--brand); color: var(--ink); }
+.lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 50px; height: 50px; border-radius: 999px;
+  background: rgba(255,255,255,.12); color: #fff; font-size: 2rem; line-height: 1;
+  display: grid; place-items: center; cursor: pointer; border: 0;
+}
+.lb-nav:hover { background: var(--brand); color: var(--ink); }
+.lb-prev { left: 14px; } .lb-next { right: 14px; }
+@media (max-width: 640px) { .lb-nav { width: 42px; height: 42px; font-size: 1.6rem; } }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
